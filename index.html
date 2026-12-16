@@ -21,6 +21,8 @@
   header h1{margin:0;font-size:1.3rem;flex:1;}
   header p{margin:4px 0 0;font-size:.85rem;opacity:.9;}
   header p:empty{display:none;}
+  .icone-estoque{width:44px;height:44px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border-radius:12px;}
+  .icone-estoque svg{width:28px;height:28px;}
   .btn-voltar{background:rgba(255,255,255,.18);border:none;color:#fff;padding:8px 14px;border-radius:8px;font-size:.9rem;cursor:pointer;}
 
   main{padding:18px;max-width:900px;margin:0 auto;padding-bottom:60px;}
@@ -65,6 +67,7 @@
 
 <header>
   <button class="btn-voltar" id="btn-voltar" style="display:none;">← Voltar</button>
+  <span class="icone-estoque" id="icone-estoque" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></svg></span>
   <div>
     <h1 id="titulo-topo">Estoque Centro Educacional Santa Rosa de Lima</h1>
     <p id="subtitulo-topo"></p>
@@ -211,6 +214,7 @@
     document.getElementById('view-home').classList.add('ativa');
     document.getElementById('view-categoria').classList.remove('ativa');
     document.getElementById('btn-voltar').style.display='none';
+    document.getElementById('icone-estoque').style.display='flex';
     document.getElementById('titulo-topo').textContent = 'Estoque Centro Educacional Santa Rosa de Lima';
     document.getElementById('subtitulo-topo').textContent = '';
   }
@@ -220,6 +224,7 @@
     document.getElementById('view-home').classList.remove('ativa');
     document.getElementById('view-categoria').classList.add('ativa');
     document.getElementById('btn-voltar').style.display='inline-block';
+    document.getElementById('icone-estoque').style.display='none';
     document.getElementById('titulo-topo').textContent = EMOJI_CATEGORIA[categoria]+' '+NOMES_CATEGORIA[categoria];
     document.getElementById('subtitulo-topo').textContent = 'Itens, entradas e saídas';
 
